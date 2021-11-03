@@ -32,8 +32,9 @@ We need some new things can satisfy such goals below:
 - work in the same process
 - no need to install external programs
 
-And TextMate's grammar engine is really a good candidate:
+And TextMate's grammar engine is really a good candidate which is widely used in many IDE/editors, including: vscode (see [syntax-highlight-guide](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) for details), sublime and many others.
 
-- widely used in many IDE/editors, including: vscode (see [syntax-highlight-guide](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) for details), sublime and many others.
+> VS Code uses TextMate grammars as the syntax tokenization engine. Invented for the TextMate editor, they have been adopted by many other editors and IDEs due to large number of language bundles created and maintained by the Open Source community.
+> 
+> TextMate grammars rely on Oniguruma regular expressions and are typically written as a plist or JSON. You can find a good introduction to TextMate grammars here, and you can take a look at existing TextMate grammars to learn more about how they work.
 
-- 
