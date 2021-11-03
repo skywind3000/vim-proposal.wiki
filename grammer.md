@@ -24,17 +24,41 @@ Syntax highlighting is the most important part of a editor, better not rely on a
 
 We need some new things can satisfy such goals below:
 
-- reliable
-- mature enough
 - good performance
-- accurate
+- robust and reliable
+- accuracy
 - low power consumption
-- work in the same process
-- no need to install external programs
+- work in the same process (not require external programs)
 
 And TextMate's grammar engine is really a good candidate which is widely used in many IDE/editors, including: vscode (see [syntax-highlight-guide](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) for details), sublime and many others.
 
 > VS Code uses [TextMate grammars](https://macromates.com/manual/en/language_grammars) as the syntax tokenization engine. Invented for the TextMate editor, they have been adopted by many other editors and IDEs due to large number of language bundles created and maintained by the Open Source community.
 > 
 > TextMate grammars rely on [Oniguruma regular expressions](https://macromates.com/manual/en/regular_expressions) and are typically written as a plist or JSON. You can find a good introduction to TextMate grammars here, and you can take a look at existing TextMate grammars to learn more about how they work.
+
+The grammar can be defined in JSON, that means can be translated into viml or just plain JSON files.
+
+## Possible Solution
+
+We can specify which grammar engine to use for given buffer:
+
+- default engine: current vim's regex grammar
+- textmate engine: textmate grammar system.
+
+And some new command can be used to change grammar engine:
+
+    :syntax grammar textmate
+    :syntax grammar default
+    :syntax load ~/.vim/syntax/cpp.json
+
+for example, these snippet can be included in the head of syntax files:
+
+    if has('textmate')
+        syntax grammar textmate
+        syntax load syntax/cpp.json
+        finish
+    endif
+
+    ....
+
 
