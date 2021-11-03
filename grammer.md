@@ -1,4 +1,4 @@
-= Introduce TextMate Grammar System for syntax highlighting
+## Introduce TextMate Grammar System for syntax highlighting
 
 Current syntax highlighting system is very slow, and there are noticeable lags when scrolling large C++ files which contain complex syntax elements.
 
