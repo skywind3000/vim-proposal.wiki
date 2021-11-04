@@ -62,3 +62,5 @@ for example, these snippet can be included in the head of syntax files:
     ....
 
 
+And lot's of existing vscode/textmate syntax files can be reused with minimal modification.
+
