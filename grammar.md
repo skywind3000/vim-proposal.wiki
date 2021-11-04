@@ -1,15 +1,15 @@
 ## Introduce TextMate Grammar System for syntax highlighting
 
-Current syntax highlighting system is very slow, and there are noticeable lags when scrolling large C++ files which contain complex syntax elements.
+The current syntax highlighting system is very slow, and there are noticeable lags when scrolling large C++ files which contain complex syntax elements.
 
 Previously, most people suggest something like nvim-treesitter which will analyze source code in a background treesitter process and render keywords in the foreground with text-property. 
 
-But is it really a good idea ? I don't really think so, 
-at least 4 disadvantages for treesitter like solutions:
+But is it really a good idea? I don't really think so, 
+at least 4 disadvantages for treesitter solutions:
 
-- power consumption: an extra background job is required, cause less battery life and more carbon dioxide.
-- buffer sync: code must be written very carefully to guarantee that the source code in two process (vim/treesitter) are exactly same, coc/nvim-treesitter sends the whole buffer to the background every time `changetick` increase to prevent such things, which is a little flaky.
-- reliability: an external program installed by user is not reliable enough, they are plenty of errors in version compatibilities and environment errros, people need take extra efforts to get syntax highlighting work.
+- power consumption: an extra background job is required, causing less battery life and more carbon dioxide.
+- buffer sync: code must be written very carefully to guarantee that the source code in two processes (vim/treesitter) are exactly the same, coc/nvim-treesitter sends the whole buffer to the background every time `changetick` increase to prevent such things, which is a little flaky.
+- reliability: an external program installed by the user is not reliable enough, they are plenty of errors in version compatibilities and environment errros, people need to take extra efforts to get syntax highlighting work.
 - poor parse quality: treesitter is a great project, but language parsers are contributed by people all over the world and their quality are not under control (performance issues or inaccurate result in certain languages).
 
 Background syntax highlighter is still immature, there are still many other strange [issues](https://github.com/nvim-treesitter/nvim-treesitter/issues) in nvim-treesitters:
